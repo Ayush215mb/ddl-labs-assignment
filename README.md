@@ -5,6 +5,8 @@ Upload invoices (PDF or scanned images), extract structured fields with OCR + LL
 **Candidate:** Ayush Yadav  
 **Repository:** https://github.com/Ayush215mb/ddl-labs-assignment
 
+![Homepage](./public/homepage.png)
+
 ---
 
 ## Purpose
@@ -49,10 +51,10 @@ Copy the example env file and fill in values (never commit secrets):
 cp .env.example .env
 ```
 
-| Variable         | Description                                      | Example (local)                                              |
-| ---------------- | ------------------------------------------------ | ------------------------------------------------------------ |
-| `GEMINI_API_KEY` | Google AI API key for LLM + embeddings           | your key from AI Studio                                      |
-| `DATABASE_URL`   | Postgres connection string (must match Compose)  | `postgresql://postgres:postgres@localhost:5432/ddl-labs`     |
+| Variable         | Description                                     | Example (local)                                          |
+| ---------------- | ----------------------------------------------- | -------------------------------------------------------- |
+| `GEMINI_API_KEY` | Google AI API key for LLM + embeddings          | your key from AI Studio                                  |
+| `DATABASE_URL`   | Postgres connection string (must match Compose) | `postgresql://postgres:postgres@localhost:5432/ddl-labs` |
 
 `.env.example` ships with empty placeholders only — no secrets.
 
@@ -68,11 +70,11 @@ This starts the container, waits until it is healthy, then runs `drizzle-kit pus
 
 Useful DB commands:
 
-| Command         | What it does                                      |
-| --------------- | ------------------------------------------------- |
-| `pnpm db:up`    | Start Postgres and push schema                    |
-| `pnpm db:down`  | Stop containers                                   |
-| `pnpm db:reset` | Wipe volume, recreate DB, push schema             |
+| Command         | What it does                          |
+| --------------- | ------------------------------------- |
+| `pnpm db:up`    | Start Postgres and push schema        |
+| `pnpm db:down`  | Stop containers                       |
+| `pnpm db:reset` | Wipe volume, recreate DB, push schema |
 
 ### 4. Run the app
 
@@ -82,39 +84,37 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-
-
 ---
 
 ## Technologies
 
-| Layer              | Choice                                                                 |
-| ------------------ | ---------------------------------------------------------------------- |
+| Layer              | Choice                                                                   |
+| ------------------ | ------------------------------------------------------------------------ |
 | Frontend / backend | **Next.js 16** (App Router), **React 19**, TypeScript, Tailwind / shadcn |
-| OCR                | **Tesseract.js** (images); **pdf-parse** (born-digital PDFs)           |
+| OCR                | **Tesseract.js** (images); **pdf-parse** (born-digital PDFs)             |
 | LLM                | **Gemini 3.5 Flash Lite** (`gemini-3.5-flash-lite`) via `@ai-sdk/google` |
-| Embeddings         | **`gemini-embedding-001`** (1536 dimensions)                           |
-| Database           | **PostgreSQL 17** (Docker)                                             |
-| Vector store       | **pgvector** (HNSW cosine index on `documents.embedding`)              |
-| ORM / schema       | **Drizzle ORM** + Drizzle Kit                                          |
-| Chunking           | LangChain `RecursiveCharacterTextSplitter`                             |
-| Validation         | Zod                                                                    |
+| Embeddings         | **`gemini-embedding-001`** (1536 dimensions)                             |
+| Database           | **PostgreSQL 17** (Docker)                                               |
+| Vector store       | **pgvector** (HNSW cosine index on `documents.embedding`)                |
+| ORM / schema       | **Drizzle ORM** + Drizzle Kit                                            |
+| Chunking           | LangChain `RecursiveCharacterTextSplitter`                               |
+| Validation         | Zod                                                                      |
 
 ---
 
 ## Submission summary
 
-| Item                         | Details                                                                 |
-| ---------------------------- | ----------------------------------------------------------------------- |
-| Candidate Name               | Ayush Yadav                                                             |
-| GitHub Repository            | https://github.com/Ayush215mb/ddl-labs-assignment                       |
-| OCR Tool Used                | Tesseract.js (images) + pdf-parse (PDFs)                                |
-| LLM & Embedding Model        | Gemini 3.5 Flash Lite / `gemini-embedding-001` (Google)                 |
-| Database & Vector Store      | PostgreSQL 17 + pgvector                                                |
-| Workflow & Frontend/Backend  | Next.js App Router + server actions; approval threshold workflow        |
-| Demo Video                   | *[add link]*                                                            |
-| Executive Summary Report     | *[add PDF file / link]*                                                 |
-| Known Limitations            | See [Known limitations](#known-limitations) below                       |
+| Item                        | Details                                                          |
+| --------------------------- | ---------------------------------------------------------------- |
+| Candidate Name              | Ayush Yadav                                                      |
+| GitHub Repository           | https://github.com/Ayush215mb/ddl-labs-assignment                |
+| OCR Tool Used               | Tesseract.js (images) + pdf-parse (PDFs)                         |
+| LLM & Embedding Model       | Gemini 3.5 Flash Lite / `gemini-embedding-001` (Google)          |
+| Database & Vector Store     | PostgreSQL 17 + pgvector                                         |
+| Workflow & Frontend/Backend | Next.js App Router + server actions; approval threshold workflow |
+| Demo Video                  | _[add link]_                                                     |
+| Executive Summary Report    | _[add PDF file / link]_                                          |
+| Known Limitations           | See [Known limitations](#known-limitations) below                |
 
 ---
 
@@ -155,13 +155,13 @@ Pipeline entry point: `app/upload/action.ts` (`processFile`). Chat API: `app/api
 
 Use files under `test-data/` for local demos:
 
-| File | Type |
-| ---- | ---- |
-| `invoice_03_dec_2026.pdf` | PDF |
-| `Indian Brand Invoice - Product Invoice.jpeg` | Scanned / image |
-| `Invoice Template Red – Create Professionally Designed Bills Easily.jpeg` | Image |
-| `Beige Minimalist Typecentric Professional Invoice - Templates by Canva.jpeg` | Image |
-| `_ (1).jpeg` | Image |
+| File                                                                          | Type            |
+| ----------------------------------------------------------------------------- | --------------- |
+| `invoice_03_dec_2026.pdf`                                                     | PDF             |
+| `Indian Brand Invoice - Product Invoice.jpeg`                                 | Scanned / image |
+| `Invoice Template Red – Create Professionally Designed Bills Easily.jpeg`     | Image           |
+| `Beige Minimalist Typecentric Professional Invoice - Templates by Canva.jpeg` | Image           |
+| `_ (1).jpeg`                                                                  | Image           |
 
 At least five samples are included, including multiple scanned/image invoices.
 
@@ -178,7 +178,6 @@ Automated unit/e2e suites are not wired in this repo yet. Validate end-to-end ma
 5. **Automation result** — confirm embedding/index step completed (chunks visible on `/documents`)
 6. **Unsupported question** — ask something outside the invoices; the assistant should say information was not found rather than inventing an answer
 7. **Error handling** — upload an unsupported file type or a blank image and confirm a clear failure status / message
-
 
 ---
 
@@ -207,5 +206,5 @@ docker-compose.yaml  # pgvector Postgres
 
 ## Demo video & executive summary
 
-- **Demo video (2–3 min):** cover upload → OCR/fields → workflow status → cited Q&A → automation/index result → unsupported question / errors. *[link TBD]*
-- **Executive summary (≈500 words, PDF):** approach, architecture, OCR/extraction/workflow/RAG, challenges, limitations, and future improvements. *[file / link TBD]*
+- **Demo video (2–3 min):** cover upload → OCR/fields → workflow status → cited Q&A → automation/index result → unsupported question / errors. _[link TBD]_
+- **Executive summary (≈500 words, PDF):** approach, architecture, OCR/extraction/workflow/RAG, challenges, limitations, and future improvements. _[file / link TBD]_
