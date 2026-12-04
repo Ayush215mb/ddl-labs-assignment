@@ -1,27 +1,27 @@
-import { cosineDistance, desc, gt, sql } from "drizzle-orm";
+import { cosineDistance, gt, sql } from "drizzle-orm";
 import { generateEmbedding } from "./embedding";
 import { documents } from "./db-schema";
 import { db } from "./db-config";
 
 export async function searchDocument(
     query: string,
-    limit: number = 5,
-    threshold: number = 0.5,
+    limit = 6,
+    threshold = 0.3,
 ) {
     const embedding = await generateEmbedding(query);
 
-    const similarity = sql<number>`1 - (${cosineDistance(documents.embedding, embedding)})`;
+    const distance = cosineDistance(documents.embedding, embedding);
+    const similarity = sql<number>`1 - (${distance})`;
 
-    const similarDocuments = await db
+    return db
         .select({
             id: documents.id,
             content: documents.content,
+            metadata: documents.metadata, // so the chat can cite the source file
             similarity,
         })
         .from(documents)
         .where(gt(similarity, threshold))
-        .orderBy(desc(similarity))
+        .orderBy(distance) // ascending distance lets the HNSW index be used
         .limit(limit);
-
-    return similarDocuments;
 }
