@@ -4,11 +4,12 @@ import ChunkList from "./documents/chunk-list";
 
 export default function Home() {
     return (
-        <>
-            <UploadPdf />
+        <div>
+            hello
+            {/*<UploadPdf />
             <Suspense fallback={<p>Loading documents…</p>}>
                 <ChunkList />
-            </Suspense>
-        </>
+            </Suspense>*/}
+        </div>
     );
 }
