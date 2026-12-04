@@ -33,13 +33,35 @@ export default function Home() {
                 </p>
             </header>
 
-            <div className="mb-[150px]">
+            <div className="mb-[100px]">
                 <UploadPdf />
             </div>
+
+            <a href="/documents">
+                <div className="mb-20 underline font-bold">
+                    check out how chunks are created
+                </div>
+            </a>
 
             <Suspense fallback={<TableSkeleton />}>
                 <InvoiceTable />
             </Suspense>
+            <footer className="mt-auto pt-16">
+                <div className="flex flex-col items-center justify-between gap-2 border-t pt-6 text-sm text-gray-500 sm:flex-row">
+                    <p>
+                        Built by{" "}
+                        <a href="https://www.glevoidd.in" target="_blank">
+                            <span className="font-bold text-gray-900 underline">
+                                Ayush Yadav
+                            </span>{" "}
+                        </a>
+                        as part of the DDL Labs assignment
+                    </p>
+                    <p className="text-xs text-gray-400">
+                        Next.js · Drizzle · pgvector · Tesseract
+                    </p>
+                </div>
+            </footer>
         </AppShell>
     );
 }
