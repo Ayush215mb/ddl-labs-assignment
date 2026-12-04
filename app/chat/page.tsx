@@ -3,12 +3,10 @@
 import {
     PromptInput,
     PromptInputBody,
-    PromptInputButton,
     type PromptInputMessage,
     PromptInputSubmit,
     PromptInputTextarea,
     PromptInputFooter,
-    PromptInputTools,
 } from "@/components/ai-elements/prompt-input";
 import {
     Conversation,
@@ -20,7 +18,6 @@ import {
     MessageContent,
     MessageResponse,
 } from "@/components/ai-elements/message";
-import { GlobeIcon } from "lucide-react";
 import { useState } from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";

@@ -5,7 +5,7 @@ const MAX_CHARS = 3000;
 const splitter = new RecursiveCharacterTextSplitter({
     chunkSize: MAX_CHARS,
     chunkOverlap: 200,
-    separators: ["\n\n", "\n", " ", ""], // prefer paragraph, then line, then word
+    separators: ["\n\n", "\n", " ", ""],
 });
 
 export async function chunkContent(
@@ -14,7 +14,6 @@ export async function chunkContent(
 ): Promise<string[]> {
     const clean = text.replace(/\n{3,}/g, "\n\n").trim();
 
-    // Most invoices fit in one chunk: keep them whole
     const parts =
         clean.length <= MAX_CHARS ? [clean] : await splitter.splitText(clean);
 

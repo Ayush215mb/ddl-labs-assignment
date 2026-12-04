@@ -9,9 +9,9 @@ export const isSupported = (f: File) => isPdf(f) || isImage(f);
 async function prepareImage(buffer: Buffer): Promise<Buffer> {
     const { width = 800 } = await sharp(buffer).metadata();
     return sharp(buffer)
-        .resize({ width: Math.min(width * 3, 4000) }) // upscale small UI text
+        .resize({ width: Math.min(width * 3, 4000) })
         .grayscale()
-        .normalize() // stretch contrast so light-grey text darkens
+        .normalize()
         .png()
         .toBuffer();
 }

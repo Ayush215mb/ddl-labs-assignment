@@ -33,19 +33,13 @@ export async function processFile(formData: FormData): Promise<ActionResult> {
     let step = "OCR";
     try {
         // 1. OCR
-        console.log("OCR\n\n");
-
         const text = await extractText(file);
         if (!text.trim()) throw new Error("No text found in file");
         await db.update(invoices).set({ rawText: text }).where(where);
 
-        console.log("OCR chars:", text.length);
-        console.log(text.slice(0, 600));
-
         // 2. Extract and store
-        step = "Field extraction";
+        step = "Extract and store";
         const fields = await extractInvoiceFields(text);
-        console.log("Extract and store\n\n");
 
         await db
             .update(invoices)
@@ -57,7 +51,15 @@ export async function processFile(formData: FormData): Promise<ActionResult> {
 
         // 3. Index
         step = "Indexing";
-        const chunks = await chunkContent(text);
+        const header = [
+            `Invoice from ${fields.vendorName}`,
+            `No. ${fields.invoiceNumber}`,
+            `Date ${fields.invoiceDate ?? "not shown"}`,
+            `Total ${fields.currency} ${fields.totalAmount.toLocaleString("en-US")}`,
+            `File: ${file.name}`,
+        ].join(" | ");
+
+        const chunks = await chunkContent(text, header);
         const embeddings = await generateEmbeddings(chunks);
         await db.insert(documents).values(
             chunks.map((content, i) => ({

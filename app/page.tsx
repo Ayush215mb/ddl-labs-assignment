@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { AppShell } from "@/components/app-shell";
-import Chat from "./chat/page"; // your existing chat component
+import Chat from "./chat/page";
 import InvoiceTable from "./upload/invoice-table";
 import UploadPdf from "./upload/upload-pdf";
 

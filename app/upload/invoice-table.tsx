@@ -48,7 +48,7 @@ function getRows() {
             status: invoices.status,
             needsApproval: invoices.needsApproval,
             errorMessage: invoices.errorMessage,
-        }) // rawText is left out on purpose: it's large
+        })
         .from(invoices)
         .orderBy(desc(invoices.createdAt));
 }

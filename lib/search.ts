@@ -17,11 +17,11 @@ export async function searchDocument(
         .select({
             id: documents.id,
             content: documents.content,
-            metadata: documents.metadata, // so the chat can cite the source file
+            metadata: documents.metadata,
             similarity,
         })
         .from(documents)
         .where(gt(similarity, threshold))
-        .orderBy(distance) // ascending distance lets the HNSW index be used
+        .orderBy(distance)
         .limit(limit);
 }

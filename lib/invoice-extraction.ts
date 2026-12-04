@@ -3,7 +3,7 @@ import { generateText, Output } from "ai";
 import { z } from "zod";
 
 const google = createGoogleGenerativeAI({ apiKey: process.env.GEMINI_API_KEY });
-const EXTRACTION_MODEL = "gemini-3.5-flash-lite"; // keep in one place, model names rotate
+const EXTRACTION_MODEL = "gemini-3.5-flash-lite";
 
 const llmSchema = z.object({
     vendorName: z
@@ -36,7 +36,6 @@ const llmSchema = z.object({
         ),
 });
 
-// What we accept into the DB: strict
 const invoiceSchema = z.object({
     vendorName: z.string().trim().min(1),
     invoiceNumber: z.string().trim().min(1),
@@ -54,7 +53,6 @@ export type InvoiceFields = z.infer<typeof invoiceSchema>;
 export async function extractInvoiceFields(
     ocrText: string,
 ): Promise<InvoiceFields> {
-    console.log(ocrText);
     const { output } = await generateText({
         model: google(EXTRACTION_MODEL),
         output: Output.object({ schema: llmSchema }),
@@ -70,9 +68,6 @@ export async function extractInvoiceFields(
         ...output,
         currency: output.currency?.trim().toUpperCase() ?? null,
     });
-    console.log("model output:", output);
-
-    console.log(parsed);
 
     if (!parsed.success) {
         const bad = [
