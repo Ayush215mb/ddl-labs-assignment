@@ -104,17 +104,17 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Submission summary
 
-| Item                        | Details                                                          |
-| --------------------------- | ---------------------------------------------------------------- |
-| Candidate Name              | Ayush Yadav                                                      |
-| GitHub Repository           | https://github.com/Ayush215mb/ddl-labs-assignment                |
-| OCR Tool Used               | Tesseract.js (images) + pdf-parse (PDFs)                         |
-| LLM & Embedding Model       | Gemini 3.5 Flash Lite / `gemini-embedding-001` (Google)          |
-| Database & Vector Store     | PostgreSQL 17 + pgvector                                         |
-| Workflow & Frontend/Backend | Next.js App Router + server actions; approval threshold workflow |
-| Demo Video                  | _[add link]_                                                     |
-| Executive Summary Report    | _[add PDF file / link]_                                          |
-| Known Limitations           | See [Known limitations](#known-limitations) below                |
+| Item                        | Details                                                                                |
+| --------------------------- | -------------------------------------------------------------------------------------- |
+| Candidate Name              | Ayush Yadav                                                                            |
+| GitHub Repository           | https://github.com/Ayush215mb/ddl-labs-assignment                                      |
+| OCR Tool Used               | Tesseract.js (images) + pdf-parse (PDFs)                                               |
+| LLM & Embedding Model       | Gemini 3.5 Flash Lite / `gemini-embedding-001` (Google)                                |
+| Database & Vector Store     | PostgreSQL 17 + pgvector                                                               |
+| Workflow & Frontend/Backend | Next.js App Router + server actions; approval threshold workflow                       |
+| Demo Video                  | _[https://drive.google.com/file/d/1ixuRZ7Y_krVHII2RpOhIgy8nVX_nNers/view?usp=sharing]_ |
+| Executive Summary Report    | [`Executive-Summary-Report.pdf`](./Executive-Summary-Report.pdf)                       |
+| Known Limitations           | See [Known limitations](#known-limitations) below                                      |
 
 ---
 
@@ -207,4 +207,4 @@ docker-compose.yaml  # pgvector Postgres
 ## Demo video & executive summary
 
 - **Demo video (2–3 min):** cover upload → OCR/fields → workflow status → cited Q&A → automation/index result → unsupported question / errors. _[link TBD]_
-- **Executive summary (≈500 words, PDF):** approach, architecture, OCR/extraction/workflow/RAG, challenges, limitations, and future improvements. _[file / link TBD]_
+- **Executive summary (≈500 words, PDF):** [`Executive-Summary-Report.pdf`](./Executive-Summary-Report.pdf) — approach, architecture (including why a single Next.js app), OCR/extraction/workflow/RAG, challenges, limitations, and future improvements.
